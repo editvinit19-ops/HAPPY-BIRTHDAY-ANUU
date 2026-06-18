@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For Anushka - 17th Birthday</title>
+    <style>
+        body { background: #fff5ee; font-family: 'Segoe UI', cursive; text-align: center; color: #5d4037; }
+        .page { display: none; padding: 40px; min-height: 80vh; }
+        .active { display: block; }
+        .teddy { font-size: 100px; }
+        button { padding: 15px 30px; margin: 10px; cursor: pointer; border: none; border-radius: 25px; font-size: 1.2rem; background: #d2b48c; color: white; transition: 0.3s; }
+        button:hover { transform: scale(1.05); }
+        .wish-box { background: rgba(255, 255, 255, 0.6); padding: 20px; border-radius: 15px; max-width: 500px; margin: auto; }
+    </style>
+</head>
+<body>
+
+<!-- PAGE 1: HOME -->
+<div id="p1" class="page active">
+    <div class="teddy">🧸</div>
+    <h1>Happy 17th Birthday, Anushka!</h1>
+    <p>A day as sweet as you are.</p>
+    <button onclick="showPage('p2')">Open My Gift</button>
+</div>
+
+<!-- PAGE 2: WISHES & MEMORIES -->
+<div id="p2" class="page">
+    <h2>To My Best Friend</h2>
+    <div class="wish-box">
+        <p>Seventeen looks beautiful on you! ✨</p>
+        <p>May your year be filled with as much joy as you bring to everyone around you.</p>
+        <p>Never lose that spark, Anushka. You're one of a kind.</p>
+    </div>
+    <br>
+    <button onclick="showPage('p3')">Next Surprise</button>
+</div>
+
+<!-- PAGE 3: THE QUESTION -->
+<div id="p3" class="page">
+    <h2>One Last Question...</h2>
+    <h3>Will you always be my best friend in this life?</h3>
+    <button id="yesBtn" onclick="showPage('p4')">YES, FOREVER!</button>
+    <button id="noBtn" onmouseover="moveNo()">NO</button>
+</div>
+
+<!-- PAGE 4: FINAL MESSAGE -->
+<div id="p4" class="page">
+    <div class="teddy">🧸💖</div>
+    <h1>I knew you'd say Yes!</h1>
+    <p>Thank you for being you, Anushka.</p>
+    <p>Happy 17th Birthday! Let's make this year unforgettable.</p>
+</div>
+
+<script>
+    function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+    function moveNo() {
+        const btn = document.getElementById('noBtn');
+        btn.style.position = 'absolute';
+        btn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+        btn.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+    }
+</script>
+</body>
+</html>
